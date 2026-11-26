@@ -1,0 +1,36 @@
+@model ContosoUniversity.Models.Student
+
+@{
+    ViewData["Title"] = "Edit student";
+}
+
+<div class="page-shell form-page">
+    <div class="page-heading" data-enter>
+        <div class="eyebrow"><span class="eyebrow-rule"></span>Student directory</div>
+        <h1>Edit student</h1>
+        <p>Update the student's name or enrollment date.</p>
+    </div>
+
+    <div class="form-layout">
+        <form asp-action="Edit" class="form-panel">
+            <input type="hidden" asp-for="ID" />
+            <div class="form-panel-heading"><span class="panel-step">CU-@Model!.ID.ToString("D6")</span><span>Student information</span></div>
+            <partial name="_StudentForm" model="Model" />
+            <div class="form-actions">
+                <button type="submit" class="action-button action-button--primary">Save changes <span aria-hidden="true">↗</span></button>
+                <a asp-action="Index" class="text-action">Cancel</a>
+            </div>
+        </form>
+        <aside class="form-aside">
+            <div class="aside-number">Student record</div>
+            <h2>Keep information current</h2>
+            <p>Changes are saved to the Contoso University student database.</p>
+            <div class="aside-rule"></div>
+            <a class="aside-link" asp-action="Details" asp-route-id="@Model!.ID">View this student <span aria-hidden="true">↗</span></a>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

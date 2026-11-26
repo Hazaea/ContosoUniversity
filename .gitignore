@@ -1,0 +1,39 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+TestResults/
+packages/
+
+# Visual Studio and IDE state
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# Local tooling and temporary files
+.taste-skill/
+*.log
+*.tmp
+*.temp
+
+# Local databases and certificates
+*.mdf
+*.ldf
+*.ndf
+*.db
+*.sqlite
+*.sqlite3
+*.pfx
+*.publishsettings
+
+# Local secrets (keep appsettings.json and appsettings.Development.json checked in)
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json

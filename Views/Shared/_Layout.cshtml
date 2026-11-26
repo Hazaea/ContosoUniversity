@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion="quiet">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="description" content="Manage Contoso University student records and course information." />
+    <meta property="og:title" content="Contoso University registrar portal" />
+    <meta property="og:description" content="Student records and course information for Contoso University." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/university-library.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f7f9fa" />
+    <title>@ViewData["Title"] | Contoso University</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    @{ var activeController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home"; }
+    <div class="app-shell">
+        <aside class="sidebar" id="site-navigation">
+            <a class="brand-lockup" asp-controller="Home" asp-action="Index" aria-label="Contoso University home">
+                <span class="brand-mark">CU</span>
+                <span class="brand-name">Contoso <span>University</span></span>
+            </a>
+            <div class="sidebar-caption">Registrar portal</div>
+            <nav class="side-nav" aria-label="Main navigation">
+                <div class="nav-group-label">Workspace</div>
+                <a class="side-link @(activeController == "Home" ? "is-active" : "")" asp-controller="Home" asp-action="Index" aria-current="@(activeController == "Home" ? "page" : null)">
+                    <span class="side-link-mark">01</span><span>Overview</span>
+                </a>
+                <a class="side-link @(activeController == "Students" ? "is-active" : "")" asp-controller="Students" asp-action="Index" aria-current="@(activeController == "Students" ? "page" : null)">
+                    <span class="side-link-mark">02</span><span>Students</span>
+                </a>
+                <a class="side-link @(activeController == "Courses" ? "is-active" : "")" asp-controller="Courses" asp-action="Index" aria-current="@(activeController == "Courses" ? "page" : null)">
+                    <span class="side-link-mark">03</span><span>Courses</span>
+                </a>
+                <a class="side-link @(activeController == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "is-active" : "")" asp-controller="Home" asp-action="About" aria-current="@(activeController == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "page" : null)">
+                    <span class="side-link-mark">04</span><span>About</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-rule"></div>
+                <span>Local registrar workspace</span>
+                <span>Contoso University</span>
+            </div>
+        </aside>
+
+        <button class="nav-scrim" type="button" aria-label="Close navigation"></button>
+
+        <div class="app-main">
+            <header class="topbar">
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation">
+                    <span></span><span></span>
+                </button>
+                <div class="breadcrumb"><span>Contoso University</span><span class="breadcrumb-separator">/</span><span>Registrar</span></div>
+                <div class="topbar-status"><span class="status-dot"></span>Local workspace</div>
+            </header>
+
+            <main role="main" class="content-area" id="top">
+                @RenderBody()
+            </main>
+
+            <footer class="site-footer">
+                <span>Contoso University <span class="footer-dot">·</span> Academic records</span>
+                <span><a asp-controller="Home" asp-action="About">About</a><a asp-controller="Home" asp-action="Privacy">Privacy</a><span>© @DateTime.Now.Year</span></span>
+            </footer>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

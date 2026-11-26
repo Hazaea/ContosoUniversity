@@ -1,0 +1,41 @@
+@model ContosoUniversity.Models.Student
+
+@{
+    ViewData["Title"] = "Delete student";
+}
+
+<div class="page-shell form-page">
+    <div class="page-heading" data-enter>
+        <div class="eyebrow"><span class="eyebrow-rule"></span>Student directory</div>
+        <h1>Delete student</h1>
+        <p>Review this record before removing it from the database.</p>
+    </div>
+
+    <div class="form-layout">
+        <section class="form-panel delete-panel">
+            <div class="form-panel-heading"><span class="panel-step">CU-@Model!.ID.ToString("D6")</span><span>Student information</span></div>
+            @if (ViewData["ErrorMessage"] is string errorMessage)
+            {
+                <p class="delete-error" role="alert">@errorMessage</p>
+            }
+            <dl class="detail-list detail-list--compact">
+                <div><dt>Last name</dt><dd>@Model!.LastName</dd></div>
+                <div><dt>First name</dt><dd>@Model!.FirstMidName</dd></div>
+                <div><dt>Enrollment date</dt><dd>@Model!.EnrollmentDate.ToString("MMMM d, yyyy")</dd></div>
+            </dl>
+            <div class="delete-warning">Deleting this student also removes their enrollment records.</div>
+            <form asp-action="Delete" class="form-actions">
+                <input type="hidden" asp-for="ID" />
+                <button type="submit" class="action-button action-button--danger">Delete student <span aria-hidden="true">×</span></button>
+                <a asp-action="Index" class="text-action">Keep record</a>
+            </form>
+        </section>
+        <aside class="form-aside">
+            <div class="aside-number">Confirm deletion</div>
+            <h2>This action cannot be undone</h2>
+            <p>Choose “Keep record” to return without making changes.</p>
+            <div class="aside-rule"></div>
+    <a class="aside-link" asp-action="Details" asp-route-id="@Model!.ID">Return to student details <span aria-hidden="true">↗</span></a>
+        </aside>
+    </div>
+</div>

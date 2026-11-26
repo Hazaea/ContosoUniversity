@@ -1,0 +1,58 @@
+@model ContosoUniversity.Models.Student
+
+@{
+    ViewData["Title"] = "Student record";
+}
+
+<div class="page-shell">
+    <div class="page-heading page-heading--split" data-enter>
+        <div>
+            <div class="eyebrow"><span class="eyebrow-rule"></span>Student directory</div>
+            <h1>Student record</h1>
+            <p>CU-@Model!.ID.ToString("D6") <span class="inline-divider">·</span> Enrollment details</p>
+        </div>
+        <a asp-action="Edit" asp-route-id="@Model!.ID" class="action-button action-button--primary">Edit student <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <section class="detail-layout">
+        <div class="detail-sheet">
+            <div class="detail-sheet-heading"><span>Personal information</span><span class="detail-record-id">CU-@Model!.ID.ToString("D6")</span></div>
+            <dl class="detail-list">
+                <div><dt>Last name</dt><dd>@Model!.LastName</dd></div>
+                <div><dt>First name</dt><dd>@Model!.FirstMidName</dd></div>
+                <div><dt>Enrollment date</dt><dd>@Model!.EnrollmentDate.ToString("MMMM d, yyyy")</dd></div>
+            </dl>
+            <div class="detail-sheet-heading detail-sheet-heading--secondary"><span>Course enrollments</span><span class="detail-record-id">@Model!.Enrollments.Count</span></div>
+            @if (Model!.Enrollments.Count == 0)
+            {
+                <p class="detail-empty">This student is not enrolled in any courses yet.</p>
+            }
+            else
+            {
+                <div class="detail-table-frame">
+                    <table class="records-table detail-enrollment-table">
+                        <thead><tr><th scope="col">Course</th><th scope="col">Credits</th><th scope="col">Grade</th></tr></thead>
+                        <tbody>
+                        @foreach (var enrollment in Model!.Enrollments.OrderBy(item => item.Course.Title))
+                        {
+                            <tr>
+                                <td class="record-name">@enrollment.Course.Title</td>
+                                <td>@enrollment.Course.Credits</td>
+                                <td>@(enrollment.Grade?.ToString() ?? "Not graded")</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+        <aside class="detail-aside">
+            <span class="aside-number">Registrar note</span>
+            <h2>Academic record</h2>
+            <p>Review this student's profile and registered courses in one place.</p>
+            <div class="aside-rule"></div>
+            <a class="aside-link" asp-action="Delete" asp-route-id="@Model!.ID">Delete this student <span aria-hidden="true">↗</span></a>
+        </aside>
+    </section>
+    <a asp-action="Index" class="back-link">← Back to student directory</a>
+</div>

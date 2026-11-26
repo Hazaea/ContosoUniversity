@@ -1,0 +1,18 @@
+@model ContosoUniversity.Models.Student
+
+<div asp-validation-summary="All" class="validation-summary"></div>
+<div class="field-group">
+    <label asp-for="LastName" class="field-label"></label>
+    <input asp-for="LastName" class="field-input" autocomplete="family-name" />
+    <span asp-validation-for="LastName" class="field-error"></span>
+</div>
+<div class="field-group">
+    <label asp-for="FirstMidName" class="field-label"></label>
+    <input asp-for="FirstMidName" class="field-input" autocomplete="given-name" />
+    <span asp-validation-for="FirstMidName" class="field-error"></span>
+</div>
+<div class="field-group">
+    <label asp-for="EnrollmentDate" class="field-label"></label>
+    <input asp-for="EnrollmentDate" class="field-input" />
+    <span asp-validation-for="EnrollmentDate" class="field-error"></span>
+</div>

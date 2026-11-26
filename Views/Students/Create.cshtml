@@ -1,0 +1,35 @@
+@model ContosoUniversity.Models.Student
+
+@{
+    ViewData["Title"] = "Add a student";
+}
+
+<div class="page-shell form-page">
+    <div class="page-heading" data-enter>
+        <div class="eyebrow"><span class="eyebrow-rule"></span>Student directory</div>
+        <h1>Add a student</h1>
+        <p>Create a new student record in the university database.</p>
+    </div>
+
+    <div class="form-layout">
+        <form asp-action="Create" class="form-panel">
+            <div class="form-panel-heading"><span class="panel-step">01</span><span>Student information</span></div>
+            <partial name="_StudentForm" model="Model" />
+            <div class="form-actions">
+                <button type="submit" class="action-button action-button--primary">Save student <span aria-hidden="true">↗</span></button>
+                <a asp-action="Index" class="text-action">Cancel</a>
+            </div>
+        </form>
+        <aside class="form-aside">
+            <div class="aside-number">About this form</div>
+            <h2>Student details</h2>
+            <p>Enter the student's name and the date their enrollment begins.</p>
+            <div class="aside-rule"></div>
+            <p class="form-aside-note">All three fields are required to create a student record.</p>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

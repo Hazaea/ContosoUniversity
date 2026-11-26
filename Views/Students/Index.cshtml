@@ -1,0 +1,67 @@
+@model IEnumerable<ContosoUniversity.Models.Student>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="page-shell">
+    <div class="page-heading page-heading--split" data-enter>
+        <div>
+            <div class="eyebrow"><span class="eyebrow-rule"></span>Student directory</div>
+            <h1>Students</h1>
+            <p>Manage student records, enrollment dates, and academic status.</p>
+        </div>
+        <a asp-action="Create" class="action-button action-button--primary">Add a student <span aria-hidden="true">+</span></a>
+    </div>
+
+    <section class="metrics-row metrics-row--compact" aria-label="University record counts">
+        <div class="metric-item"><span class="metric-value">@((int)ViewData["StudentCount"]!)</span><span class="metric-label">Students</span></div>
+        <div class="metric-item"><span class="metric-value">@((int)ViewData["CourseCount"]!)</span><span class="metric-label">Courses</span></div>
+        <div class="metric-item"><span class="metric-value">@((int)ViewData["EnrollmentCount"]!)</span><span class="metric-label">Enrollments</span></div>
+    </section>
+
+    <section class="records-layout records-layout--students" aria-label="Student records">
+        <div class="records-main">
+            <div class="table-toolbar">
+                <label class="search-field" for="student-search"><span class="search-mark" aria-hidden="true">⌕</span><input id="student-search" type="search" placeholder="Search students" autocomplete="off" /><span class="search-shortcut">/</span></label>
+                <span class="table-toolbar-note">Sorted by last name</span>
+            </div>
+            <div class="table-frame">
+                <table class="records-table" id="student-table">
+                    <thead><tr><th scope="col">Student ID</th><th scope="col">Student name</th><th scope="col">Enrollment date</th><th scope="col" class="actions-heading">Record actions</th></tr></thead>
+                    <tbody>
+                    @foreach (var student in Model!)
+                    {
+                        <tr class="student-row">
+                            <td class="record-id">CU-@student.ID.ToString("D6")</td>
+                            <td class="record-name"><span>@student.LastName, @student.FirstMidName</span></td>
+                            <td class="record-date">@student.EnrollmentDate.ToString("MMM d, yyyy")</td>
+                            <td class="record-actions">
+                                <a asp-action="Details" asp-route-id="@student.ID">View</a>
+                                <a asp-action="Edit" asp-route-id="@student.ID">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@student.ID">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                <div class="empty-state" id="student-empty" hidden>
+                    <span class="empty-mark">CU</span>
+                    <h2>No matching students</h2>
+                    <p>Try another name or student number.</p>
+                </div>
+            </div>
+            <div class="table-foot"><span>Showing <strong id="visible-student-count">@Model!.Count()</strong> of @Model!.Count() students</span><span>University records</span></div>
+        </div>
+
+        <aside class="records-aside">
+            <div class="records-photo"><img src="~/images/university-library.png" alt="Students studying in the university library" /></div>
+            <div class="aside-copy">
+                <div class="aside-number">01 <span>/ 03</span></div>
+                <h2>Student records</h2>
+                <p>Find a student profile to review or update enrollment information.</p>
+                <a class="aside-link" asp-action="Create">Create a student record <span aria-hidden="true">↗</span></a>
+            </div>
+        </aside>
+    </section>
+</div>

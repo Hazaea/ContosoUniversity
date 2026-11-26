@@ -1,0 +1,68 @@
+@model ContosoUniversity.Models.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Overview";
+}
+
+<div class="page-shell home-page">
+    <section class="welcome-grid" data-enter aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+            <div class="eyebrow"><span class="eyebrow-rule"></span>Registrar workspace</div>
+            <h1 id="welcome-title">A clear view of <span>university life.</span></h1>
+            <p class="welcome-lead">Review student records, enrollment dates, and course information in one place.</p>
+            <div class="welcome-actions">
+                <a class="action-button action-button--primary" asp-controller="Students" asp-action="Index">Open student directory <span aria-hidden="true">↗</span></a>
+                <a class="text-action" asp-controller="Courses" asp-action="Index">View courses <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="welcome-note"><span class="note-mark">CU</span><span>Student and course records, connected.</span></div>
+        </div>
+        <div class="welcome-visual">
+            <img src="~/images/university-library.png" alt="Students studying in a sunlit university library" />
+        </div>
+    </section>
+
+    <section class="overview-section" aria-labelledby="overview-title">
+        <div class="section-heading-row">
+            <div>
+                <div class="eyebrow">University records</div>
+                <h2 id="overview-title">The registrar overview</h2>
+            </div>
+            <span class="section-aside">Current database</span>
+        </div>
+        <div class="metrics-row">
+            <div class="metric-item"><span class="metric-value">@Model!.StudentCount.ToString("D2")</span><span class="metric-label">Students</span><span class="metric-foot">Student records</span></div>
+            <div class="metric-item"><span class="metric-value">@Model!.CourseCount.ToString("D2")</span><span class="metric-label">Courses</span><span class="metric-foot">In the course catalog</span></div>
+            <div class="metric-item"><span class="metric-value">@Model!.EnrollmentCount.ToString("D2")</span><span class="metric-label">Enrollments</span><span class="metric-foot">Student course registrations</span></div>
+        </div>
+    </section>
+
+    <section class="home-lower-grid" aria-label="Recent student records and quick actions">
+        <div class="recent-panel">
+            <div class="section-heading-row section-heading-row--compact">
+                <div>
+                    <div class="eyebrow">Student directory</div>
+                    <h2>Latest enrollment dates</h2>
+                </div>
+                <a class="text-action" asp-controller="Students" asp-action="Index">See all students <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="recent-list">
+                @foreach (var student in Model!.RecentStudents)
+                {
+                    <a class="recent-row" asp-controller="Students" asp-action="Details" asp-route-id="@student.ID">
+                        <span class="student-initials">@student.FirstMidName.Substring(0, 1)@student.LastName.Substring(0, 1)</span>
+                        <span class="recent-name">@student.FirstMidName @student.LastName</span>
+                        <span class="recent-date">@student.EnrollmentDate.ToString("MMM yyyy")</span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                }
+            </div>
+        </div>
+        <aside class="quick-panel">
+            <div class="eyebrow">Quick access</div>
+            <h2>Student records</h2>
+            <p>Open a student profile, update enrollment details, or add a new record.</p>
+            <a class="quick-link" asp-controller="Students" asp-action="Create"><span>Add a student</span><span aria-hidden="true">↗</span></a>
+            <a class="quick-link" asp-controller="Courses" asp-action="Index"><span>Browse courses</span><span aria-hidden="true">↗</span></a>
+        </aside>
+    </section>
+</div>

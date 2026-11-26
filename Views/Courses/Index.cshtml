@@ -1,0 +1,38 @@
+@model IEnumerable<ContosoUniversity.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="page-shell">
+    <div class="page-heading" data-enter>
+        <div class="eyebrow"><span class="eyebrow-rule"></span>Academic records</div>
+        <h1>Courses</h1>
+        <p>Course catalog and credit information.</p>
+    </div>
+
+    <section class="records-layout">
+        <div class="records-main">
+            <div class="table-frame">
+                <table class="records-table">
+                    <thead><tr><th scope="col">Course number</th><th scope="col">Course title</th><th scope="col">Credits</th></tr></thead>
+                    <tbody>
+                    @foreach (var course in Model!)
+                    {
+                        <tr><td class="record-id">@course.CourseID</td><td class="record-name">@course.Title</td><td>@course.Credits</td></tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-foot"><span>@Model!.Count() courses in the catalog</span></div>
+        </div>
+        <aside class="records-aside">
+            <div class="aside-number">03</div>
+            <h2>Course catalog</h2>
+            <p>Course numbers, titles, and credits are read from the same university database as student records.</p>
+            <div class="aside-rule"></div>
+            <span class="aside-label">Academic records</span>
+            <p>This lesson set focuses on student record CRUD and course enrollment details.</p>
+        </aside>
+    </section>
+</div>
