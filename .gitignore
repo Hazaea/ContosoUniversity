@@ -17,6 +17,7 @@ packages/
 
 # Local tooling and temporary files
 .taste-skill/
+.playwright-cli/
 *.log
 *.tmp
 *.temp
